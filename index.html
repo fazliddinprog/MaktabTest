@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaktabTEst — AI-Powered Aqlli Test va Ta'lim Platformasi | Xorazm, O'zbekiston</title>
+  <meta name="description" content="MaktabTEst — Fazliddin (fazliddinprog) tomonidan yaratilgan AI-test generatori, Anti-Cheat himoya va chuqur tahlil tizimiga ega zamonaviy EdTech startap." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050816',
+            cardBg: '#0B1124',
+            cyanNeon: '#00F7FF',
+            indigoNeon: '#6366F1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #050816;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Mesh Background */
+    .mesh-bg {
+      background-image:
+        radial-gradient(at 15% 12%, rgba(0, 247, 255, 0.14) 0px, transparent 45%),
+        radial-gradient(at 85% 18%, rgba(99, 102, 241, 0.18) 0px, transparent 48%),
+        radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+    }
+
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: rgba(11, 17, 36, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(0, 247, 255, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 247, 255, 0.08), 0 10px 30px rgba(99, 102, 241, 0.12);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 12%, #00f7ff 55%, #818cf8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-accent {
+      background: linear-gradient(90deg, #00f7ff, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050816; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f7ff; }
+  </style>
+</head>
+<body class="mesh-bg cyber-grid selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-panel px-5 py-3.5 rounded-2xl border border-cyan-400/40 flex items-center gap-3 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+      <span id="toast-text" class="text-sm font-semibold text-white">Muvaffaqiyatli!</span>
+    </div>
+  </div>
+
+  <!-- STARTUP ONBOARDING / REQUEST DEMO MODAL -->
+  <div id="lead-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div id="lead-modal-card" class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-cyan-400/30 relative transform scale-95 opacity-0 transition-all duration-250">
+      <button onclick="closeLeadModal()" aria-label="Yopish" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 mb-4">
+        <span>🚀 MaktabTEst SaaS Onboarding</span>
+      </div>
+      <h3 id="modal-heading" class="text-2xl font-extrabold text-white mb-2">Maktabingizni tizimga ulang</h3>
+      <p class="text-sm text-slate-400 mb-6">Ma'lumotlaringizni qoldiring — asoschi <strong class="text-white">Fazliddin</strong> (<span class="text-cyan-400">@vvebuzb</span>) siz bilan bog'lanib, maktabingiz uchun shaxsiy panelni faollashtirib beradi.</p>
+
+      <form id="lead-form" class="space-y-4">
+        <input type="hidden" id="selected-plan-input" value="Maktab Pro" />
+        <div>
+          <label for="lead-name" class="block text-xs font-mono text-slate-300 mb-1.5">Ism va familiyangiz</label>
+          <input id="lead-name" type="text" required placeholder="Masalan: Dilshod Karimov" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="lead-school" class="block text-xs font-mono text-slate-300 mb-1.5">Maktab / O'quv markaz</label>
+            <input id="lead-school" type="text" required placeholder="Masalan: 15-sonli IDUM" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+          </div>
+          <div>
+            <label for="lead-contact" class="block text-xs font-mono text-slate-300 mb-1.5">Telegram yoki Telefon</label>
+            <input id="lead-contact" type="text" required placeholder="@username yoki +998..." class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="lead-plan-select" class="block text-xs font-mono text-slate-300 mb-1.5">Tanlangan tarif</label>
+          <select id="lead-plan-select" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-cyan-400 transition">
+            <option value="Boshlang‘ich (Bepul)">Boshlang‘ich (Bepul — 100 o'quvchigacha)</option>
+            <option value="Maktab Pro" selected>Maktab Pro (Eng mashhur — Cheksiz AI testlar)</option>
+            <option value="Ta’lim Markazi (Enterprise)">Ta’lim Markazi (Enterprise — Maxsus domen & API)</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold text-sm hover:opacity-95 transition">
+            Ariza yuborish (Telegram)
+          </button>
+          <button type="button" onclick="sendLeadViaEmail()" class="py-3.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition">
+            Email orqali
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN PREVIEW MODAL -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 border border-indigo-400/30 relative">
+      <button onclick="closeLoginModal()" aria-label="Yopish" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-slate-950 font-extrabold">M</div>
+        <span class="font-extrabold text-xl text-white">Maktab<span class="text-cyan-400">TEst</span> ID</span>
+      </div>
+
+      <p class="text-sm text-slate-400 mb-5">O'qituvchi yoki o'quvchi kabinetiga kirish</p>
+
+      <form onsubmit="handleDemoLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">Login yoki ID raqam</label>
+          <input type="text" required placeholder="uzb_student_2026" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1.5">Parol</label>
+          <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold text-sm hover:opacity-95 transition">
+          Kabinetga kirish
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-white/10 text-center text-xs text-slate-400">
+        Hali maktabingiz ulanmaganmi? <button onclick="closeLoginModal(); openLeadModal('Maktab Pro')" class="text-cyan-400 font-semibold hover:underline">Bepul ulanish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY GLASS NAVBAR -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
+    <nav class="max-w-6xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">Maktab<span class="text-cyan-400">TEst</span></span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase rounded-md bg-cyan-400/15 text-cyan-300 border border-cyan-400/25">AI v2.6</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-cyan-400 transition">Imkoniyatlar</a>
+        <a href="#live-demo" class="hover:text-cyan-400 transition">Jonli Demo</a>
+        <a href="#pricing" class="hover:text-cyan-400 transition">Tariflar</a>
+        <a href="#founder" class="hover:text-cyan-400 transition">Hamkorlik</a>
+      </div>
+
+      <!-- Auth & Primary CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/5 transition">
+          Kirish
+        </button>
+        <button onclick="openLeadModal('Maktab Pro')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
+          Bepul boshlash
+        </button>
+        <button id="mobile-nav-btn" aria-label="Menyu" class="md:hidden p-2 rounded-xl bg-white/5 text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-nav" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-panel rounded-2xl p-4 flex-col gap-2 text-sm font-medium text-slate-200">
+      <a href="#features" onclick="toggleMobileNav()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-cyan-400">Imkoniyatlar</a>
+      <a href="#live-demo" onclick="toggleMobileNav()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-cyan-400">Jonli Demo</a>
+      <a href="#pricing" onclick="toggleMobileNav()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-cyan-400">Tariflar</a>
+      <a href="#founder" onclick="toggleMobileNav()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-cyan-400">Hamkorlik</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="pt-14 sm:pt-20 pb-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Hero Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full glass-panel text-xs sm:text-sm font-mono text-cyan-300 border border-cyan-400/25">
+          <span>🚀 O‘zbekiston ta’limi uchun AI-test platformasi • Xorazm, Xonqa</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+          Maktab imtihonlari va bilimlarni baholashning <span class="text-gradient">yangi davri</span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <strong class="text-white">MaktabTEst</strong> — o‘qituvchilar uchun sun’iy intellekt yordamida bir necha soniyada test tuzish, <span class="text-cyan-300 font-semibold">Anti-Cheat himoya</span> ostida adolatli imtihon o‘tkazish va har bir o‘quvchining o‘zlashtirish darajasini real vaqtda tahlil qilish tizimi.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#live-demo" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-cyan-500/25 hover:scale-[1.02] transition inline-flex items-center gap-2.5">
+            <span>Bepul sinab ko‘rish</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </a>
+          <a href="#features" class="px-7 py-4 rounded-2xl glass-panel hover:bg-white/10 text-white font-semibold text-sm sm:text-base transition">
+            Tizim haqida
+          </a>
+        </div>
+
+        <!-- Live Startup Metrics Strip -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white counter" data-target="15000">15,000+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Faol o'quvchilar</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">45+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Ulangan maktablar</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">99.9%</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Tekshiruv aniqligi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating Telemetry & AI Score Dashboard Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-cyan-400/25 relative">
+          <!-- Glow Halo -->
+          <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 rounded-3xl blur-xl -z-10 animate-pulse-glow"></div>
+
+          <!-- Top Header -->
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-mono text-xs font-semibold text-slate-200">LIVE EXAM TELEMETRY</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono text-xs">9-A Sinf • Matematika</span>
+          </div>
+
+          <!-- AI Score Breakdown -->
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-950/70 border border-white/5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-mono text-slate-400">O'rtacha o'zlashtirish</div>
+                <div class="text-2xl font-extrabold text-white mt-0.5">88.4% <span class="text-xs font-mono text-emerald-400 ml-1">▲ +12.3%</span></div>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+                A+
+              </div>
+            </div>
+
+            <!-- Subject Mastery Progress Bars -->
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-slate-300">Kvadrat tenglamalar</span>
+                  <span class="text-cyan-400">94%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: 94%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-slate-300">Algoritmlar & Mantiq</span>
+                  <span class="text-indigo-400">86%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full" style="width: 86%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-slate-300">Anti-Cheat Himoya Holati</span>
+                  <span class="text-emerald-400">100% Xavfsiz</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Student Leaderboard Mini-List -->
+            <div class="pt-3 border-t border-white/10">
+              <div class="text-xs font-mono text-slate-400 mb-2.5">Top natijalar (Jonli reyting):</div>
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5">
+                  <span class="font-semibold text-white">🥇 Madina Raximova</span>
+                  <span class="font-mono text-cyan-300">30 / 30 ball (04:12)</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5">
+                  <span class="font-semibold text-white">🥈 Javohir Sobirov</span>
+                  <span class="font-mono text-indigo-300">29 / 30 ball (04:45)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LIVE TEST SIMULATOR SECTION -->
+  <section id="live-demo" class="py-20 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/25">
+          ⚡ JONLI DEMO — MaktabTEst Engine
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">
+          Tizimni hoziroq <span class="text-gradient-accent">amaliyotda sinab ko‘ring</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Fanni tanlang, 3 ta tezkor savolga javob bering va sun'iy intellektning bir zumda tahlilini ko'ring.
+        </p>
+      </div>
+
+      <!-- Subject Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-7">
+        <button onclick="selectSubject('math')" id="tab-math" class="subject-tab px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 shadow-lg transition">
+          📐 Matematika
+        </button>
+        <button onclick="selectSubject('python')" id="tab-python" class="subject-tab px-5 py-2.5 rounded-xl font-semibold text-sm glass-panel text-slate-200 hover:text-white transition">
+          💻 Informatika & Python
+        </button>
+        <button onclick="selectSubject('english')" id="tab-english" class="subject-tab px-5 py-2.5 rounded-xl font-semibold text-sm glass-panel text-slate-200 hover:text-white transition">
+          🌍 Ingliz tili
+        </button>
+      </div>
+
+      <!-- Exam Simulator Box -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-9 border border-cyan-400/25 relative overflow-hidden">
+        <!-- Exam Top Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <span id="exam-subject-badge" class="px-3 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 font-mono text-xs font-bold">Matematika</span>
+            <span id="exam-progress-text" class="text-xs sm:text-sm font-mono text-slate-300">Savol: 1 / 3</span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-1.5 text-xs font-mono text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Anti-Cheat: Faol</span>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-white/10 font-mono text-sm font-bold text-amber-300">
+              ⏱ <span id="exam-timer">01:30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-800 rounded-full mb-7 overflow-hidden">
+          <div id="exam-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-300" style="width: 33.33%"></div>
+        </div>
+
+        <!-- Active Question Container -->
+        <div id="quiz-active-view">
+          <h3 id="question-text" class="text-xl sm:text-2xl font-bold text-white mb-6 leading-snug">
+            Savol yuklanmoqda...
+          </h3>
+
+          <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+            <!-- Options rendered dynamically via JS -->
+          </div>
+
+          <!-- Instant AI Hint / Explanation Box -->
+          <div id="instant-feedback" class="hidden p-4 rounded-2xl mb-6 border text-sm leading-relaxed"></div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">Javob variantini tanlang</span>
+            <button id="next-question-btn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl bg-white/10 text-slate-400 font-bold text-sm cursor-not-allowed transition">
+              Keyingi savol →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Completed / AI Certificate Result View -->
+        <div id="quiz-result-view" class="hidden text-center py-4 space-y-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-400/30 mx-auto">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">AI Tahlil Yakunlandi</span>
+            <h3 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Ajoyib natija!</h3>
+            <p id="result-subtext" class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-2"></p>
+          </div>
+
+          <!-- Mini AI Certificate Card -->
+          <div class="max-w-lg mx-auto p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/60 border border-cyan-400/30 text-left relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-extrabold text-white">Maktab<span class="text-cyan-400">TEst</span></span>
+              <span class="text-[11px] font-mono text-cyan-300 px-2.5 py-0.5 rounded bg-cyan-400/10">SERTIFIKAT PREVIEW</span>
+            </div>
+            <div class="text-xs font-mono text-slate-400">Fan yo'nalishi: <span id="cert-subject" class="text-white font-semibold">Matematika</span></div>
+            <div class="text-2xl font-extrabold text-cyan-400 my-2" id="cert-score">3 / 3 (100%)</div>
+            <div class="text-xs text-slate-300" id="cert-ai-note">AI xulosasi: Mavzular bo'yicha bilim darajasi yuqori.</div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex justify-between items-center text-[11px] font-mono text-slate-400">
+              <span>Xonqa, Xorazm • Uzbekistan</span>
+              <span>ID: #MT-2026-UZ</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl glass-panel hover:bg-white/10 text-white font-semibold text-sm transition">
+              ↻ Qaytadan topshirish
+            </button>
+            <button onclick="openLeadModal('Maktab Pro')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold text-sm hover:opacity-95 transition">
+              O'z maktabim uchun ulash
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE STARTUP FEATURES (BENTO GRID) -->
+  <section id="features" class="py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">// Platforma imkoniyatlari</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+          Nega aynan <span class="text-gradient-accent">MaktabTEst</span>?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Feature 1: AI Test Generator (Large Bento Card) -->
+        <div class="md:col-span-7 glass-panel hover-lift rounded-3xl p-7 sm:p-8 flex flex-col justify-between border border-cyan-400/20">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">AI Test Generatori</h3>
+            <p class="text-slate-300 leading-relaxed mb-6">
+              Darslik mavzusi yoki PDF matnini yuklang — sun'iy intellekt 10 soniya ichida oson, o'rta va murakkab darajadagi 30 ta noyob test savollarini javoblari va izohlari bilan avtomatik tuzib beradi.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/70 border border-white/5 font-mono text-xs text-cyan-300 flex items-center justify-between">
+            <span>&gt; Prompt: "8-sinf Fizika — Elektr toki"</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">✓ 30 savol tayyor</span>
+          </div>
+        </div>
+
+        <!-- Feature 2: Anti-Cheat Protection -->
+        <div class="md:col-span-5 glass-panel hover-lift rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">Anti-Cheat Himoya</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Imtihon vaqtida boshqa brauzer oynasiga o'tishni aniqlash, nusxa olishni (Copy-Paste) bloklash, har bir o'quvchi uchun savol va variantlarni tasodifiy aralashtirish tizimi.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs font-mono text-rose-300">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span>Tab-switch detection + Dynamic Shuffle</span>
+          </div>
+        </div>
+
+        <!-- Feature 3: Deep Analytics -->
+        <div class="md:col-span-5 glass-panel hover-lift rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">Chuqur Analitika</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Sinf va har bir o'quvchi kesimida qaysi mavzularda xatolar ko'p uchrayotganini ko'rsatuvchi vizual grafiklar hamda Excel/PDF hisobotlarni bir klikda yuklab olish.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs font-mono text-indigo-300">
+            <span>Real-time Heatmaps & PDF/Excel Export</span>
+          </div>
+        </div>
+
+        <!-- Feature 4: Telegram Bot Integration -->
+        <div class="md:col-span-7 glass-panel hover-lift rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">Telegram Bot Integratsiyasi</h3>
+            <p class="text-slate-300 leading-relaxed mb-6">
+              Imtihon tugashi bilanoq o'quvchining natijasi, sarflagan vaqti va xato qilgan mavzulari ota-onalar hamda sinf rahbarining Telegram botiga avtomatik yuboriladi.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <span class="text-xs font-mono text-slate-400">Avtomatik xabarnomalar va rasmiy kanal:</span>
+            <a href="https://t.me/vvebuzb" target="_blank" rel="noopener noreferrer" class="text-sm font-mono font-bold text-cyan-400 hover:text-cyan-300">
+              t.me/vvebuzb ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / STARTUP PLANS SECTION -->
+  <section id="pricing" class="py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">// Tariflar</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+          Har bir maktab va o'quv markazi uchun <span class="text-gradient-accent">qulay reja</span>
+        </h2>
+
+        <!-- Monthly / Yearly Billing Toggle -->
+        <div class="inline-flex items-center gap-3 p-1.5 rounded-2xl glass-panel mt-6">
+          <button id="bill-monthly" onclick="setBilling('monthly')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition">
+            Oylik to'lov
+          </button>
+          <button id="bill-yearly" onclick="setBilling('yearly')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <span>Yillik to'lov</span>
+            <span class="px-2 py-0.5 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300">-25%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <!-- Tier 1: Free -->
+        <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-mono text-slate-400">Individual o'qituvchilar uchun</div>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Boshlang‘ich</h3>
+            <div class="my-5">
+              <span class="text-4xl font-extrabold text-white">0 so'm</span>
+              <span class="text-sm text-slate-400">/ umrbod bepul</span>
+            </div>
+            <p class="text-sm text-slate-400 mb-6">Kichik sinflar va platforma bilan tanishish uchun ideal boshlanish.</p>
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> 100 nafargacha o'quvchi</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Oyiga 15 ta AI test generatsiyasi</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Asosiy Anti-Cheat himoya</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Tezkor natijalar jadvali</li>
+            </ul>
+          </div>
+          <button onclick="openLeadModal('Boshlang‘ich (Bepul)')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm transition">
+            Bepul boshlash
+          </button>
+        </div>
+
+        <!-- Tier 2: Maktab Pro (Popular) -->
+        <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between border-2 border-cyan-400/50 relative shadow-2xl shadow-cyan-500/10">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono font-extrabold text-xs">
+            ★ ENG MASHHUR TANLOV
+          </div>
+          <div>
+            <div class="text-sm font-mono text-cyan-300">Umumta'lim maktablari uchun</div>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Maktab Pro</h3>
+            <div class="my-5">
+              <span id="pro-price" class="text-4xl font-extrabold text-white">290,000</span>
+              <span class="text-sm text-slate-300"> so'm / oy</span>
+            </div>
+            <p class="text-sm text-slate-300 mb-6">Butun maktab miqyosida cheksiz imtihonlar, AI generator va Telegram bot.</p>
+            <ul class="space-y-3 text-sm text-white mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400 font-bold">✓</span> 1,500 nafargacha o'quvchi</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400 font-bold">✓</span> Cheksiz AI Test Generatori</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400 font-bold">✓</span> To'liq Anti-Cheat & Tab nazorati</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400 font-bold">✓</span> Ota-onalar uchun Telegram Bot</li>
+              <li class="flex items-center gap-2.5"><span class="text-cyan-400 font-bold">✓</span> Chuqur PDF / Excel analitika</li>
+            </ul>
+          </div>
+          <button onclick="openLeadModal('Maktab Pro')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 hover:opacity-95 transition">
+            Maktabni ulash
+          </button>
+        </div>
+
+        <!-- Tier 3: Enterprise -->
+        <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-mono text-indigo-300">O'quv markazlari & Tarmoqlar</div>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Ta’lim Markazi</h3>
+            <div class="my-5">
+              <span id="ent-price" class="text-4xl font-extrabold text-white">590,000</span>
+              <span class="text-sm text-slate-400"> so'm / oy</span>
+            </div>
+            <p class="text-sm text-slate-400 mb-6">Katta o'quv markazlari va xususiy maktablar uchun shaxsiy brending va API.</p>
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-indigo-400">✓</span> Cheksiz o'quvchi va filiallar</li>
+              <li class="flex items-center gap-2.5"><span class="text-indigo-400">✓</span> Shaxsiy subdomen (maktab.uz)</li>
+              <li class="flex items-center gap-2.5"><span class="text-indigo-400">✓</span> Maxsus Telegram Bot (o'z logotipi bilan)</li>
+              <li class="flex items-center gap-2.5"><span class="text-indigo-400">✓</span> 24/7 texnik yordam va o'qitish</li>
+            </ul>
+          </div>
+          <button onclick="openLeadModal('Ta’lim Markazi (Enterprise)')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm transition">
+            Aloqaga chiqish
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER & PARTNERSHIP SECTION -->
+  <section id="founder" class="py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="glass-panel rounded-3xl p-7 sm:p-10 border border-indigo-400/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/15 text-indigo-300">
+            <span>🇺🇿 Made in Xonqa, Xorazm, Uzbekistan</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Startap asoschisi: <span class="text-cyan-400">Fazliddin</span> (<span class="font-mono text-lg text-slate-300">@fazliddinprog</span>)
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            MaktabTEst loyihasi Xorazm viloyati, Xonqa tumanida ta'lim sifatini raqamlashtirish va o'qituvchilar mehnatini yengillashtirish maqsadida yaratilgan. Investorlar, maktab direktorlari va hamkorlar uchun eshiklarimiz doim ochiq!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+          <a href="https://t.me/vvebuzb" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold text-sm inline-flex items-center gap-2 hover:opacity-95 transition">
+            <span>Telegram (@vvebuzb)</span>
+          </a>
+          <a href="https://www.github.com/fazliddinprog" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm inline-flex items-center gap-2 transition">
+            <span>GitHub</span>
+          </a>
+          <button onclick="copyEmail()" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-mono text-xs sm:text-sm transition">
+            fazliddinprog@gmail.com
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-8 px-4 sm:px-6 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div>
+        &copy; <span id="footer-year"></span> <strong class="text-white">MaktabTEst</strong> • Yaratuvchi: <a href="https://www.github.com/fazliddinprog" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Fazliddin (fazliddinprog)</a> — Xonqa, Xorazm, O'zbekiston.
+      </div>
+      <div class="flex items-center gap-5 font-mono text-xs">
+        <a href="https://t.me/vvebuzb" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">Telegram</a>
+        <a href="https://www.github.com/fazliddinprog" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">GitHub</a>
+        <a href="mailto:fazliddinprog@gmail.com" class="hover:text-cyan-400 transition">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: Interactive Quiz Engine, Pricing Toggle, Modals & Clipboard -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Mobile Navigation Toggle
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('hidden');
+      nav.classList.toggle('flex');
+    }
+    document.getElementById('mobile-nav-btn').addEventListener('click', toggleMobileNav);
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    // Copy Email Safely
+    function copyEmail() {
+      try {
+        const el = document.createElement('textarea');
+        el.value = 'fazliddinprog@gmail.com';
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast('Email nusxalandi: fazliddinprog@gmail.com');
+      } catch (e) {
+        showToast('fazliddinprog@gmail.com');
+      }
+    }
+
+    // =====================================================
+    // INTERACTIVE LIVE TEST SIMULATOR DATA & LOGIC
+    // =====================================================
+    const quizDatabase = {
+      math: {
+        label: 'Matematika',
+        questions: [
+          {
+            q: "Agar 2x + 6 = 18 bo'lsa, x ning qiymati nechaga teng?",
+            options: ["4", "6", "8", "12"],
+            correct: 1,
+            explanation: "2x = 18 - 6 => 2x = 12 => x = 6."
+          },
+          {
+            q: "Tomonlari 6 sm va 8 sm bo'lgan to'g'ri burchakli uchburchakning gipotenuzasini toping.",
+            options: ["10 sm", "12 sm", "14 sm", "48 sm"],
+            correct: 0,
+            explanation: "Pifagor teoremasi bo'yicha: √(6² + 8²) = √(36 + 64) = √100 = 10 sm."
+          },
+          {
+            q: "Sonning 25% i 15 ga teng bo'lsa, shu sonning o'zini toping.",
+            options: ["45", "50", "60", "75"],
+            correct: 2,
+            explanation: "25% — bu sonning 1/4 qismi. Demak, 15 × 4 = 60."
+          }
+        ]
+      },
+      python: {
+        label: 'Informatika & Python',
+        questions: [
+          {
+            q: "Python dasturlash tilida `print(len('MaktabTEst'))` kodi ekranga nimani chiqaradi?",
+            options: ["9", "10", "11", "Xatolik beradi"],
+            correct: 1,
+            explanation: "'MaktabTEst' so'zida jami 10 ta belgi mavjud."
+          },
+          {
+            q: "Quyidagilardan qaysi biri Python'da o'zgarmas (immutable) ma'lumot turi hisoblanadi?",
+            options: ["list", "dict", "tuple", "set"],
+            correct: 2,
+            explanation: "Tuple (kortej) yaratilgandan keyin uning elementlarini o'zgartirib bo'lmaydi."
+          },
+          {
+            q: "`2 ** 3 + 4` arifmetik ifodasining natijasi nechaga teng?",
+            options: ["10", "12", "14", "24"],
+            correct: 1,
+            explanation: "2 ** 3 (2 ning 3-darajasi) = 8, unga 4 ni qo'shsak 12 hosil bo'ladi."
+          }
+        ]
+      },
+      english: {
+        label: 'Ingliz tili',
+        questions: [
+          {
+            q: "Choose the correct form: 'She ___ to school every day.'",
+            options: ["go", "goes", "going", "gone"],
+            correct: 1,
+            explanation: "Present Simple zamonida 3-shaxs birlik (She) uchun fe'lga '-es' qo'shiladi: goes."
+          },
+          {
+            q: "What is the synonym of the word 'Smart'?",
+            options: ["Slow", "Intelligent", "Difficult", "Quiet"],
+            correct: 1,
+            explanation: "'Smart' va 'Intelligent' so'zlari 'aqlli, zukko' ma'nosini bildiradi."
+          },
+          {
+            q: "Complete the sentence: 'We have lived in Khorezm ___ 2020.'",
+            options: ["for", "since", "at", "from"],
+            correct: 1,
+            explanation: "Aniq boshlanish yili (2020) ko'rsatilganda 'since' predlogi ishlatiladi."
+          }
+        ]
+      }
+    };
+
+    let currentSubject = 'math';
+    let currentQIndex = 0;
+    let userScore = 0;
+    let answeredCurrent = false;
+    let timeLeft = 90;
+    let timerInterval;
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 90;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const secs = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `${mins}:${secs}`;
+    }
+
+    function selectSubject(subj) {
+      currentSubject = subj;
+      // Update Tab Styling
+      document.querySelectorAll('.subject-tab').forEach((btn) => {
+        btn.className = 'subject-tab px-5 py-2.5 rounded-xl font-semibold text-sm glass-panel text-slate-200 hover:text-white transition';
+      });
+      const activeBtn = document.getElementById(`tab-${subj}`);
+      activeBtn.className = 'subject-tab px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 shadow-lg transition';
+
+      restartQuiz();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const subjectObj = quizDatabase[currentSubject];
+      const qObj = subjectObj.questions[currentQIndex];
+
+      document.getElementById('exam-subject-badge').textContent = subjectObj.label;
+      document.getElementById('exam-progress-text').textContent = `Savol: ${currentQIndex + 1} / ${subjectObj.questions.length}`;
+      document.getElementById('exam-progress-bar').style.width = `${((currentQIndex + 1) / subjectObj.questions.length) * 100}%`;
+      document.getElementById('question-text').textContent = `${currentQIndex + 1}. ${qObj.q}`;
+
+      const feedbackEl = document.getElementById('instant-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const nextBtn = document.getElementById('next-question-btn');
+      nextBtn.disabled = true;
+      nextBtn.className = 'px-6 py-3 rounded-xl bg-white/10 text-slate-400 font-bold text-sm cursor-not-allowed transition';
+      nextBtn.textContent = currentQIndex === subjectObj.questions.length - 1 ? 'Natijani ko‘rish ✓' : 'Keyingi savol →';
+
+      const optionsContainer = document.getElementById('options-container');
+      const letters = ['A', 'B', 'C', 'D'];
+      optionsContainer.innerHTML = qObj.options
+        .map(
+          (opt, idx) => `
+          <button onclick="handleAnswer(${idx})" id="opt-btn-${idx}" class="w-full text-left p-4 rounded-2xl bg-slate-950/75 hover:bg-white/10 border border-white/10 text-slate-100 font-medium text-sm sm:text-base flex items-center gap-3.5 transition">
+            <span class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs font-bold text-cyan-300 flex-shrink-0">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const qObj = quizDatabase[currentSubject].questions[currentQIndex];
+      const isCorrect = selectedIdx === qObj.correct;
+      if (isCorrect) userScore++;
+
+      // Highlight selected and correct options
+      qObj.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        btn.disabled = true;
+        if (idx === qObj.correct) {
+          btn.className = 'w-full text-left p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-white font-semibold text-sm sm:text-base flex items-center gap-3.5';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-4 rounded-2xl bg-rose-500/20 border border-rose-400 text-white font-semibold text-sm sm:text-base flex items-center gap-3.5';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-2xl bg-slate-950/40 border border-white/5 text-slate-500 text-sm sm:text-base flex items-center gap-3.5 opacity-60';
+        }
+      });
+
+      // Show AI Explanation
+      const feedbackEl = document.getElementById('instant-feedback');
+      feedbackEl.classList.remove('hidden');
+      if (isCorrect) {
+        feedbackEl.className = 'p-4 rounded-2xl mb-6 bg-emerald-500/10 border border-emerald-400/30 text-emerald-200 text-sm leading-relaxed';
+        feedbackEl.innerHTML = `<strong>✓ To‘g‘ri javob!</strong> ${qObj.explanation}`;
+      } else {
+        feedbackEl.className = 'p-4 rounded-2xl mb-6 bg-rose-500/10 border border-rose-400/30 text-rose-200 text-sm leading-relaxed';
+        feedbackEl.innerHTML = `<strong>✕ Noto‘g‘ri.</strong> ${qObj.explanation}`;
+      }
+
+      // Enable Next Button
+      const nextBtn = document.getElementById('next-question-btn');
+      nextBtn.disabled = false;
+      nextBtn.className = 'px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-bold text-sm shadow-lg hover:opacity-95 transition cursor-pointer';
+    }
+
+    function nextQuestion() {
+      const total = quizDatabase[currentSubject].questions.length;
+      if (currentQIndex < total - 1) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      const subjectObj = quizDatabase[currentSubject];
+      const total = subjectObj.questions.length;
+      const pct = Math.round((userScore / total) * 100);
+
+      document.getElementById('quiz-active-view').classList.add('hidden');
+      document.getElementById('quiz-result-view').classList.remove('hidden');
+
+      document.getElementById('cert-subject').textContent = subjectObj.label;
+      document.getElementById('cert-score').textContent = `${userScore} / ${total} (${pct}%)`;
+
+      if (pct === 100) {
+        document.getElementById('result-headline').textContent = 'Mukammal natija! 🏆';
+        document.getElementById('result-subtext').textContent = 'Siz barcha savollarga xatosiz javob berdingiz. MaktabTEst AI tizimi sizni yuqori darajada baholadi.';
+        document.getElementById('cert-ai-note').textContent = 'AI xulosasi: Barcha mavzular 100% o‘zlashtirilgan.';
+      } else if (pct >= 60) {
+        document.getElementById('result-headline').textContent = 'Yaxshi natija! 👏';
+        document.getElementById('result-subtext').textContent = 'Asosiy tushunchalarni yaxshi bilasiz. Xato qilingan mavzular bo‘yicha AI tavsiyalar tayyorlandi.';
+        document.getElementById('cert-ai-note').textContent = 'AI xulosasi: Yaxshi o‘zlashtirish, 1 ta mavzuni takrorlash tavsiya etiladi.';
+      } else {
+        document.getElementById('result-headline').textContent = 'Yana bir bor urinib ko‘ring 💪';
+        document.getElementById('result-subtext').textContent = 'MaktabTEst AI har bir xato ustida ishlash uchun shaxsiy mashqlar rejasini tuzib beradi.';
+        document.getElementById('cert-ai-note').textContent = 'AI xulosasi: Asosiy qoidalarni qayta ko‘rib chiqish tavsiya etiladi.';
+      }
+    }
+
+    function restartQuiz() {
+      currentQIndex = 0;
+      userScore = 0;
+      document.getElementById('quiz-result-view').classList.add('hidden');
+      document.getElementById('quiz-active-view').classList.remove('hidden');
+      renderQuestion();
+      startTimer();
+    }
+
+    // =====================================================
+    // PRICING BILLING SWITCHER
+    // =====================================================
+    function setBilling(mode) {
+      const mBtn = document.getElementById('bill-monthly');
+      const yBtn = document.getElementById('bill-yearly');
+      const proPrice = document.getElementById('pro-price');
+      const entPrice = document.getElementById('ent-price');
+
+      if (mode === 'yearly') {
+        yBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition flex items-center gap-1.5';
+        mBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        proPrice.textContent = '215,000';
+        entPrice.textContent = '440,000';
+      } else {
+        mBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition';
+        yBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
+        proPrice.textContent = '290,000';
+        entPrice.textContent = '590,000';
+      }
+    }
+
+    // =====================================================
+    // ONBOARDING & LOGIN MODALS
+    // =====================================================
+    function openLeadModal(planName) {
+      const selectEl = document.getElementById('lead-plan-select');
+      if (planName && selectEl) {
+        selectEl.value = planName;
+      }
+      const modal = document.getElementById('lead-modal');
+      const card = document.getElementById('lead-modal-card');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closeLeadModal() {
+      const modal = document.getElementById('lead-modal');
+      const card = document.getElementById('lead-modal-card');
+      card.classList.add('scale-95', 'opacity-0');
+      card.classList.remove('scale-100', 'opacity-100');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 200);
+    }
+
+    document.getElementById('lead-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'lead-modal') closeLeadModal();
+    });
+
+    document.getElementById('lead-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const school = document.getElementById('lead-school').value.trim();
+      const contact = document.getElementById('lead-contact').value.trim();
+      const plan = document.getElementById('lead-plan-select').value;
+
+      const text = `🚀 MaktabTEst Yangi Ariza!\n\n👤 Ism: ${name}\n🏫 Maktab/Markaz: ${school}\n📞 Aloqa: ${contact}\n💎 Tarif: ${plan}`;
+      window.open(`https://t.me/vvebuzb?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      closeLeadModal();
+      showToast('Ariza Telegram orqali yuborishga tayyor!');
+    });
+
+    function sendLeadViaEmail() {
+      const name = document.getElementById('lead-name').value.trim() || 'Foydalanuvchi';
+      const school = document.getElementById('lead-school').value.trim() || 'Maktab';
+      const contact = document.getElementById('lead-contact').value.trim();
+      const plan = document.getElementById('lead-plan-select').value;
+      const subject = `MaktabTEst ulanish arizasi — ${school}`;
+      const body = `Ism: ${name}\nMaktab: ${school}\nAloqa: ${contact}\nTarif: ${plan}`;
+      window.location.href = `mailto:fazliddinprog@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('login-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'login-modal') closeLoginModal();
+    });
+
+    function handleDemoLogin(e) {
+      e.preventDefault();
+      closeLoginModal();
+      showToast('Demo rejim: Jonli test simulyatoriga yo‘naltirildi!');
+      document.getElementById('live-demo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize First Quiz on Page Load
+    window.onload = function () {
+      renderQuestion();
+      startTimer();
+    };
+  </script>
+</body>
+</html>
